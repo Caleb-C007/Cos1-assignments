@@ -25,6 +25,26 @@ public:
         mItems.push_back(item);
         return true;
     }
+  
+    bool HasItem(const std::string& itemName) const {
+        for (const auto& item : mItems) {
+            if (item.GetName() == itemName) {
+                return true;
+            }
+        }
+        return false;
+    }
+    bool UseItem(const std::string& itemName) {
+        for (size_t i = 0; i < mItems.size(); ++i) {
+            if (mItems[i].GetName() == itemName) {
+                mItems.erase(mItems.begin() + i);
+                return true;
+            }
+        }
+        return false;
+    
+
+    }
 
     bool RemoveItem(const std::string& itemName, Item& outRemovedItem) {
         for (size_t i = 0; i < mItems.size(); ++i) {

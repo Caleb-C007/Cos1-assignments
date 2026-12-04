@@ -77,15 +77,19 @@ public:
         std::cout << "You don't have a " << itemName << " to sell.\n";
         return false;
     }
-    void Enter(Inventory& player) {
+   
+
+    void Enter(Inventory& player, const std::string& playerName)
+    {
         bool OpenShop = true;
         while (OpenShop) {
-            std::cout << "\n--- SHOP --- (Your Gold: " << player.GetGold() << ")\n"
+            std::cout << "\n--- " << playerName << "'s SHOP & INVENTORY --- (Gold: " << player.GetGold() << ")\n"
                 << "1. View Stock\n"
                 << "2. Buy Item\n"
                 << "3. Sell Item\n"
-                << "4. Leave Shop\n"
+                << "4. back to menu\n"
                 << "Choose an option: ";
+
 
             int shopChoice;
             if (!(std::cin >> shopChoice)) {

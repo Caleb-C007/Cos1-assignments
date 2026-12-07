@@ -5,123 +5,186 @@ class Shop
 {
 
 private:
-    std::vector<Item> mStock;
+    struct ShopItem
+    {
+        Item item;
+        int quantity;
+
+        ShopItem(const Item& i, int q)
+            : item(i), quantity(q)
+        {
+        }
+    };
+
+    std::vector<ShopItem> mStock;
 
 public:
 
 
-    void AddStock(const Item& item) {
-        mStock.push_back(item);
-
-
-
-
-
+    void AddStock(const Item& item, int quantity)
+    {
+        mStock.push_back(ShopItem(item, quantity));
     }
-    void DisplayStock() const {
+
+    void DisplayStock() const
+    {
         std::cout << "--- Shop Inventory ---\n";
-        for (size_t i = 0; i < mStock.size(); ++i) {
-            std::cout << i + 1 << ". " << mStock[i].GetName()
-                << " - " << mStock[i].GetValue() << " Gold\n";
+
+        for (size_t i = 0; i < mStock.size(); ++i)
+        {
+            std::cout
+                << i + 1 << ". "
+                << mStock[i].item.GetName()
+                << " - "
+                << mStock[i].item.GetValue()
+                << " Gold"
+                << " (" << mStock[i].quantity
+                << " left)\n";
         }
+
         std::cout << "----------------------\n";
-
-
-
-
     }
 
+    bool BuyItem(Inventory& player, const std::string& itemName)
+    {
+        for (size_t i = 0; i < mStock.size(); ++i)
+        {
+            if (mStock[i].item.GetName() == itemName)
+            {
+                int cost = mStock[i].item.GetValue();
 
-    bool BuyItem(Inventory& player, const std::string& itemName) {
-        for (size_t i = 0; i < mStock.size(); ++i) {
-            if (mStock[i].GetName() == itemName) {
-                int cost = mStock[i].GetValue();
-
-
-                if (player.GetGold() < cost) {
-                    std::cout << "Not enough gold to buy " << itemName << "!\n";
+                if (player.GetGold() < cost)
+                {
+                    std::cout << "Not enough gold!\n";
                     return false;
                 }
 
-
-                if (!player.AddItem(mStock[i])) {
-                    std::cout << "Your inventory is full!\n";
+                if (!player.AddItem(mStock[i].item))
+                {
+                    std::cout << "Inventory full!\n";
                     return false;
                 }
-
 
                 player.SetGold(player.GetGold() - cost);
-                mStock.erase(mStock.begin() + i);
-                std::cout << "Bought " << itemName << " for " << cost << " gold.\n";
+
+                mStock[i].quantity--;
+
+                if (mStock[i].quantity <= 0)
+                {
+                    mStock.erase(mStock.begin() + i);
+                }
+
+                std::cout
+                    << "Bought "
+                    << itemName
+                    << " for "
+                    << cost
+                    << " gold.\n";
+
                 return true;
             }
         }
-        std::cout << "Item not found in shop.\n";
+
+        std::cout << "Item not found.\n";
         return false;
     }
 
-
-    bool SellItem(Inventory& player, const std::string& itemName) {
+    bool SellItem(Inventory& player, const std::string& itemName)
+    {
         Item soldItem;
 
-        if (player.RemoveItem(itemName, soldItem)) {
-
+        if (player.RemoveItem(itemName, soldItem))
+        {
             int sellPrice = soldItem.GetValue() / 2;
-            player.SetGold(player.GetGold() + sellPrice);
-            mStock.push_back(soldItem);
 
-            std::cout << "Sold " << itemName << " for " << sellPrice << " gold.\n";
+            player.SetGold(player.GetGold() + sellPrice);
+
+            mStock.push_back(ShopItem(soldItem, 1));
+
+            std::cout
+                << "Sold "
+                << itemName
+                << " for "
+                << sellPrice
+                << " gold.\n";
+
             return true;
         }
 
-        std::cout << "You don't have a " << itemName << " to sell.\n";
+        std::cout << "You don't have that item.\n";
         return false;
     }
-   
 
     void Enter(Inventory& player, const std::string& playerName)
     {
-        bool OpenShop = true;
-        while (OpenShop) {
-            std::cout << "\n--- " << playerName << "'s SHOP & INVENTORY --- (Gold: " << player.GetGold() << ")\n"
-                << "1. View Stock\n"
-                << "2. Buy Item\n"
-                << "3. Sell Item\n"
-                << "4. back to menu\n"
-                << "Choose an option: ";
+        bool openShop = true;
 
+        while (openShop)
+        {
+            std::cout
+                << "\n"
+                << playerName
+                << "'s SHOP (Gold: "
+                << player.GetGold()
+                << ")\n";
+
+            std::cout << "1. Buy Item\n";
+            std::cout << "2. Sell Item\n";
+            std::cout << "3. Back To Menu\n";
+            std::cout << "Choice: ";
 
             int shopChoice;
-            if (!(std::cin >> shopChoice)) {
+
+            if (!(std::cin >> shopChoice))
+            {
                 std::cin.clear();
                 std::cin.ignore(10000, '\n');
-                std::cout << "Invalid input. Please enter a number.\n";
                 continue;
             }
 
-            std::string itemName;
-            switch (shopChoice) {
+            switch (shopChoice)
+            {
             case 1:
+            {
                 DisplayStock();
 
+                std::cout << "Enter item number: ";
+
+                int itemChoice;
+                std::cin >> itemChoice;
+
+                if (itemChoice < 1 ||
+                    itemChoice > static_cast<int>(mStock.size()))
+                {
+                    std::cout << "Invalid item number.\n";
+                    break;
+                }
+
+                BuyItem(
+                    player,
+                    mStock[itemChoice - 1].item.GetName());
+
                 break;
+            }
 
             case 2:
-                DisplayStock();
-                std::cout << "Enter item name to buy: ";
-                std::getline(std::cin >> std::ws, itemName);
-                BuyItem(player, itemName);
-                break;
+            {
+                std::string itemName;
 
-            case 3:
                 std::cout << "Enter item name to sell: ";
+
                 std::getline(std::cin >> std::ws, itemName);
+
                 SellItem(player, itemName);
                 break;
+            }
 
-            case 4:
-                OpenShop = false;
+            case 3:
+            {
+                std::cin.ignore(10000, '\n');
+                openShop = false;
                 break;
+            }
 
             default:
                 std::cout << "Invalid choice.\n";

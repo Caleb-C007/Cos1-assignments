@@ -3,22 +3,33 @@
 #include <vector>
 #include <string>
 #include"item.h"
+#include "Player.h"
+
 
 class Inventory {
 
 private:
+ 
     std::vector<Item> mItems;
     int mGold;
     int mMaxSize;
 
 public:
-    Inventory(int maxSize = 10, int startingGold = 100)
+    Inventory(int maxSize = 10, int startingGold = 0)
         : mMaxSize(maxSize), mGold(startingGold) {
     }
 
     int GetGold() const { return mGold; }
+
     void SetGold(int gold) { mGold = gold; }
-    std::vector<Item>& GetItems() { return mItems; }
+   
+    
+
+    std::vector<Item>& GetItems() {
+        return mItems;
+    }
+
+  
 
     bool AddItem(const Item& item) {
         if (mItems.size() >= mMaxSize) return false;

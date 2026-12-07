@@ -2,13 +2,14 @@
 #include <iostream>
 #include <string>
 #include "Item.h"
+#include "inventory.h"
 
 class Player {
 private:
     std::string mName;
     int mHealth;
     int mMaxHealth;
-    
+    int armor = 0;
     
     
     
@@ -17,18 +18,50 @@ private:
 
 
 public:
-    Player(std::string name = "Hero", int maxHealth = 100) 
+    Player(std::string name = "Hero", int maxHealth = 100)
     {
         mName = name;
-        mMaxHealth = maxHealth;
         mHealth = maxHealth;
-
+        mMaxHealth = maxHealth;
     }
 
   
     
+    void SetArmor(int amount) { armor = amount; }
 
+
+    int GetArmor() const { return armor; }
     
+    void TakeDamage(int damage)
+    {
+        int blockedDamage = armor;
+        int actualDamage = damage - blockedDamage;
+
+        if (actualDamage < 1)
+        {
+            actualDamage = 1;
+            blockedDamage = damage - 1;
+        }
+
+        mHealth -= actualDamage;
+
+        if (mHealth < 0)
+        {
+            mHealth = 0;
+        }
+
+        if (blockedDamage > 0)
+        {
+            std::cout << "Your armor blocked "
+                << blockedDamage
+                << " damage! ";
+        }
+
+        std::cout << "You took "
+            << actualDamage
+            << " damage.\n";
+    }
+
 
 
     int GetHealth()  
@@ -37,39 +70,43 @@ public:
     }
 
 
-    void SetHealth(int health) 
+    void SetHealth(int health)
     {
-        if (health > mMaxHealth) 
-        {
-            mHealth = mMaxHealth;
-        }
-        else if (health < 0) 
+        if (health < 0)
         {
             mHealth = 0;
         }
-        else 
+        else if (health > mMaxHealth)
+        {
+            mHealth = mMaxHealth;
+        }
+        else
         {
             mHealth = health;
         }
     }
 
 
-    void TakeDamage(int amount) 
-    {
-        SetHealth(mHealth - amount);
-    }
-
     void Heal(int amount) 
     {
-        SetHealth(mHealth + amount);
+            mHealth += amount;
+
+            if (mHealth > mMaxHealth)
+            {
+                mHealth = mMaxHealth;
+            }
     }
 
-    void ShowHealth()  
+    void ShowHealth()
     {
-        std::cout << mName << " Health: " << mHealth << "/" << mMaxHealth << "\n";
+        std::cout << mName
+            << " Health: "
+            << mHealth
+            << "/"
+            << mMaxHealth
+            << "\n";
     }
 };
-
 
 
 

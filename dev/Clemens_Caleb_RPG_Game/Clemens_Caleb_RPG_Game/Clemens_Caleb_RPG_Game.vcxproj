@@ -141,11 +141,13 @@
   <ItemGroup>
     <ClCompile Include="Dragon.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Goblin.cpp" />
     <ClCompile Include="Main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Dragon.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Goblin.h" />
     <ClInclude Include="inventory.h" />
     <ClInclude Include="Item.h" />
     <ClInclude Include="Player.h" />

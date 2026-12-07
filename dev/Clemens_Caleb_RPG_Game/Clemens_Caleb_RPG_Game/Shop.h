@@ -133,14 +133,25 @@ public:
             std::cout << "3. Back To Menu\n";
             std::cout << "Choice: ";
 
-            int shopChoice;
+            
+                int shopChoice;
 
-            if (!(std::cin >> shopChoice))
-            {
-                std::cin.clear();
-                std::cin.ignore(10000, '\n');
-                continue;
-            }
+                while (true)
+                {
+                    try
+                    {
+                        std::string input;
+                        std::getline(std::cin, input);
+
+                        shopChoice = std::stoi(input);
+
+                        break;
+                    }
+                    catch (...)
+                    {
+                        std::cout << "Invalid input. Please enter a number.\n";
+                    }
+                }
 
             switch (shopChoice)
             {

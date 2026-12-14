@@ -15,6 +15,7 @@ enum class MenuChoice
 
 int main()
 {
+    bool hasCaughtBreath = false;
     std::string userInput;
     int choiceNum;
     MenuChoice menuInput;
@@ -35,6 +36,10 @@ int main()
 
     std::cout << "Enter your name: ";
     std::getline(std::cin, name);
+    if (name.empty())
+    {
+        name = "Adventure";
+    }
 
     std::cout << "Hello, " << name << "!\n";
     std::cout << "Please enter the shop" " " << name << " " "to claim your free sword" "!\n";
@@ -94,11 +99,11 @@ int main()
 
                 if (player.HasItem("Beskar Chestplate"))
                 {
-                    player1.SetArmor(37);
+                    player1.SetArmor(30);
                 }
                 else if (player.HasItem("Stormtrooper Armor"))
                 {
-                    player1.SetArmor(30);
+                    player1.SetArmor(20);
                 }
                 else if (player.HasItem("Chain Mail"))
                 {
@@ -146,13 +151,25 @@ int main()
                 {
                     if (player.UseItem("Health Elixer"))
                     {
-                        std::cout << "\033[32mYou drink a Health Elixer! (+40 HP)\033[0m\n";
+                        std::cout << "\033[32mYou drink a Health Elixer! (+100 HP)\033[0m\n";
                         player1.Heal(100);
                     }
                     else
                     {
-                        std::cout << "You have no Health Elixer! You catch your breath (+10 HP).\n";
-                        player1.Heal(10);
+                        
+
+                      
+                        if (hasCaughtBreath)
+                        {
+                            std::cout << "You try to catch your breath, but you are already exhausted!\n";
+                        }
+                        else
+                        {
+                            std::cout << "You have no Health Elixer! You catch your breath (+10 HP).\n";
+                            player1.Heal(10);
+                            hasCaughtBreath = true; 
+                        }
+
                     }
 
                     player1.ShowHealth();
@@ -197,8 +214,12 @@ int main()
             std::cout << "\033[95m Opening shop...\033[0m\n";
             std::cout << "\033[95m Welcome to the Blacksmith!\033[0m\n";
             if (player1.GetHealth() <= 0)
+            {
                 std::cout << "\033[36mThe shopkeeper patches you up and restores your health!\033[0m\n";
-            player1.Heal(100);
+                player1.Heal(100);
+
+            }
+              
             blacksmith.Enter(player, name);
             
 

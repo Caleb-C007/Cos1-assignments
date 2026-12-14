@@ -1,9 +1,13 @@
 #pragma once
+
+#include <iostream>
+#include <string>
+#include <vector>
 #include "Inventory.h"
-#include"Item.h"
+#include "Item.h"
+
 class Shop
 {
-
 private:
     struct ShopItem
     {
@@ -19,10 +23,17 @@ private:
     std::vector<ShopItem> mStock;
 
 public:
-
-
     void AddStock(const Item& item, int quantity)
     {
+        // Stack quantity if the item already exists in stock
+        for (size_t i = 0; i < mStock.size(); ++i)
+        {
+            if (mStock[i].item.GetName() == item.GetName())
+            {
+                mStock[i].quantity += quantity;
+                return;
+            }
+        }
         mStock.push_back(ShopItem(item, quantity));
     }
 
@@ -30,16 +41,23 @@ public:
     {
         std::cout << "--- Shop Inventory ---\n";
 
-        for (size_t i = 0; i < mStock.size(); ++i)
+        if (mStock.empty())
         {
-            std::cout
-                << i + 1 << ". "
-                << mStock[i].item.GetName()
-                << " - "
-                << mStock[i].item.GetValue()
-                << " Gold"
-                << " (" << mStock[i].quantity
-                << " left)\n";
+            std::cout << "Sold out!\n";
+        }
+        else
+        {
+            for (size_t i = 0; i < mStock.size(); ++i)
+            {
+                std::cout
+                    << i + 1 << ". "
+                    << mStock[i].item.GetName()
+                    << " - "
+                    << mStock[i].item.GetValue()
+                    << " Gold"
+                    << " (" << mStock[i].quantity
+                    << " left)\n";
+            }
         }
 
         std::cout << "----------------------\n";
@@ -66,7 +84,6 @@ public:
                 }
 
                 player.SetGold(player.GetGold() - cost);
-
                 mStock[i].quantity--;
 
                 if (mStock[i].quantity <= 0)
@@ -98,8 +115,7 @@ public:
             int sellPrice = soldItem.GetValue() / 2;
 
             player.SetGold(player.GetGold() + sellPrice);
-
-            mStock.push_back(ShopItem(soldItem, 1));
+            AddStock(soldItem, 1); // Reuses AddStock so identical items stack
 
             std::cout
                 << "Sold "
@@ -133,58 +149,68 @@ public:
             std::cout << "3. Back To Menu\n";
             std::cout << "Choice: ";
 
-            
-                int shopChoice;
+            int shopChoice = 0;
 
-                while (true)
+            while (true)
+            {
+                try
                 {
-                    try
-                    {
-                        std::string input;
-                        std::getline(std::cin, input);
-
-                        shopChoice = std::stoi(input);
-
-                        break;
-                    }
-                    catch (...)
-                    {
-                        std::cout << "Invalid input. Please enter a number.\n";
-                    }
+                    std::string input;
+                    std::getline(std::cin, input);
+                    shopChoice = std::stoi(input);
+                    break;
                 }
+                catch (...)
+                {
+                    std::cout << "Invalid input. Please enter a number: ";
+                }
+            }
 
             switch (shopChoice)
             {
             case 1:
             {
                 DisplayStock();
+                if (mStock.empty()) break;
 
                 std::cout << "Enter item number: ";
+                int itemChoice = 0;
 
-                int itemChoice;
-                std::cin >> itemChoice;
-
-                if (itemChoice < 1 ||
-                    itemChoice > static_cast<int>(mStock.size()))
+                try
+                {
+                    std::string itemInput;
+                    std::getline(std::cin, itemInput);
+                    itemChoice = std::stoi(itemInput);
+                }
+                catch (...)
                 {
                     std::cout << "Invalid item number.\n";
                     break;
                 }
 
-                BuyItem(
-                    player,
-                    mStock[itemChoice - 1].item.GetName());
+                if (itemChoice < 1 || itemChoice > static_cast<int>(mStock.size()))
+                {
+                    std::cout << "Invalid item number.\n";
+                    break;
+                }
 
+                BuyItem(player, mStock[itemChoice - 1].item.GetName());
                 break;
             }
 
             case 2:
             {
                 std::string itemName;
-
                 std::cout << "Enter item name to sell: ";
 
-                std::getline(std::cin >> std::ws, itemName);
+                while (true)
+                {
+                    std::getline(std::cin, itemName);
+                    if (!itemName.empty())
+                    {
+                        break;
+                    }
+                }
 
                 SellItem(player, itemName);
                 break;
@@ -192,7 +218,6 @@ public:
 
             case 3:
             {
-                std::cin.ignore(10000, '\n');
                 openShop = false;
                 break;
             }

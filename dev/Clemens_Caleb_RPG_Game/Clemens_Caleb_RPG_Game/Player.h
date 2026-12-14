@@ -2,39 +2,32 @@
 #include <iostream>
 #include <string>
 #include "Item.h"
-#include "inventory.h"
+#include "Inventory.h"
 
 class Player {
 private:
     std::string mName;
     int mHealth;
     int mMaxHealth;
-    int armor = 0;
-    
-    
-    
-
-    
-
+    int mArmor = 0;
 
 public:
-    Player(std::string name = "Hero", int maxHealth = 100)
+    Player(std::string name = "Adventure", int maxHealth = 100)
     {
         mName = name;
         mHealth = maxHealth;
         mMaxHealth = maxHealth;
     }
 
-  
-    
-    void SetArmor(int amount) { armor = amount; }
+    void SetArmor(int amount) { mArmor = amount; }
 
+    int GetArmor() const { return mArmor; }
 
-    int GetArmor() const { return armor; }
-    
     void TakeDamage(int damage)
     {
-        int blockedDamage = armor;
+        if (damage <= 0) return;
+
+        int blockedDamage = mArmor;
         int actualDamage = damage - blockedDamage;
 
         if (actualDamage < 1)
@@ -62,13 +55,10 @@ public:
             << " damage.\n";
     }
 
-
-
-    int GetHealth()  
+    int GetHealth() const
     {
         return mHealth;
     }
-
 
     void SetHealth(int health)
     {
@@ -86,18 +76,17 @@ public:
         }
     }
 
-
-    void Heal(int amount) 
+    void Heal(int amount)
     {
-            mHealth += amount;
+        mHealth += amount;
 
-            if (mHealth > mMaxHealth)
-            {
-                mHealth = mMaxHealth;
-            }
+        if (mHealth > mMaxHealth)
+        {
+            mHealth = mMaxHealth;
+        }
     }
 
-    void ShowHealth()
+    void ShowHealth() const
     {
         std::cout << mName
             << " Health: "
@@ -107,8 +96,4 @@ public:
             << "\n";
     }
 };
-
-
-
-
 

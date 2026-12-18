@@ -9,7 +9,10 @@ private:
 public:
     Dragon(std::string dragonName, int health, int attack, int fireDmg , int goldDrop = 50 + rand() % 101);
 
-    void breatheFire();
+   
+    int breatheFire();
+    int specialAttack() override { return breatheFire(); }
+
    
    
     

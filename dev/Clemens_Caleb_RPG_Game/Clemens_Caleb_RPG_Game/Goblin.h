@@ -10,6 +10,8 @@ public:
 
 
 	int UseClub();
+	int specialAttack() override { return UseClub(); }
+
 
 
 

@@ -7,7 +7,8 @@ Dragon::Dragon(std::string dragonName, int health, int attack, int fireDmg, int 
 }
 
 
-void Dragon::breatheFire() {
+int Dragon::breatheFire() {
     std::cout << "\033[33m" << name << " breathes scorching fire for "
         << fireDamage << " bonus damage!\033[0m\n";
+    return getAttack() + fireDamage;
 }

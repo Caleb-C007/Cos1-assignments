@@ -80,12 +80,12 @@ int main()
             int playerDamage = 10;
             std::string weaponName = "fists";
 
-            if (player.HasItem("Blue Lightsaber")) 
+            if (player.HasItem("Blue Lightsaber"))
             {
                 playerDamage = 55;
                 weaponName = "Blue Lightsaber";
             }
-            else if (player.HasItem("Old Stormtrooper Blaster")) 
+            else if (player.HasItem("Old Stormtrooper Blaster"))
             {
                 playerDamage = 27;
                 weaponName = "Old Stormtrooper Blaster";
@@ -94,23 +94,25 @@ int main()
             {
                 playerDamage = 15;
                 weaponName = "Wooden Sword";
+            } 
+            player1.SetArmor(0);
 
-                player1.SetArmor(0);
-
-                if (player.HasItem("Beskar Chestplate"))
-                {
-                    player1.SetArmor(30);
-                }
-                else if (player.HasItem("Stormtrooper Armor"))
-                {
-                    player1.SetArmor(20);
-                }
-                else if (player.HasItem("Chain Mail"))
-                {
-                    player1.SetArmor(15);
-                }
-
+            if (player.HasItem("Beskar Chestplate"))
+            {
+                player1.SetArmor(30);
             }
+            else if (player.HasItem("Stormtrooper Armor"))
+            {
+                player1.SetArmor(20);
+            }
+            else if (player.HasItem("Chain Mail"))
+            {
+                player1.SetArmor(15);
+            }
+            
+
+
+            
             Dragon dragon("Dragon",300 , 35, 45);
             Goblin goblin("Forest Goblin", 75, 16, 35);
 

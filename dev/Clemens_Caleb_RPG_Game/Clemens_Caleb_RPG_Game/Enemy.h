@@ -13,6 +13,7 @@ protected:
 public:
     Enemy(std::string enemyName, int health, int attack, int gold = 50 + rand() % 101);
     virtual ~Enemy() = default;
+    
 
     void takeDamage(int amount);
     bool isAlive() const;

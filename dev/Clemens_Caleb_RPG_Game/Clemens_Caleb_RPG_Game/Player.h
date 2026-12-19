@@ -1,10 +1,9 @@
 #pragma once
-#include <iostream>
-#include <string>
-#include "Item.h"
-#include "Inventory.h"
 
-class Player {
+#include <string>
+
+class Player
+{
 private:
     std::string mName;
     int mHealth;
@@ -12,88 +11,14 @@ private:
     int mArmor = 0;
 
 public:
-    Player(std::string name = "Adventure", int maxHealth = 100)
-    {
-        mName = name;
-        mHealth = maxHealth;
-        mMaxHealth = maxHealth;
-    }
+    Player(std::string name = "Adventure", int maxHealth = 100);
 
-    void SetArmor(int amount) { mArmor = amount; }
-
-    int GetArmor() const { return mArmor; }
-
-    void TakeDamage(int damage)
-    {
-        if (damage <= 0) return;
-
-        int blockedDamage = mArmor;
-        int actualDamage = damage - blockedDamage;
-
-        if (actualDamage < 1)
-        {
-            actualDamage = 1;
-            blockedDamage = damage - 1;
-        }
-
-        mHealth -= actualDamage;
-
-        if (mHealth < 0)
-        {
-            mHealth = 0;
-        }
-
-        if (blockedDamage > 0)
-        {
-            std::cout << "Your armor blocked "
-                << blockedDamage
-                << " damage! ";
-        }
-
-        std::cout << "You took "
-            << actualDamage
-            << " damage.\n";
-    }
-
-    int GetHealth() const
-    {
-        return mHealth;
-    }
-
-    void SetHealth(int health)
-    {
-        if (health < 0)
-        {
-            mHealth = 0;
-        }
-        else if (health > mMaxHealth)
-        {
-            mHealth = mMaxHealth;
-        }
-        else
-        {
-            mHealth = health;
-        }
-    }
-
-    void Heal(int amount)
-    {
-        mHealth += amount;
-
-        if (mHealth > mMaxHealth)
-        {
-            mHealth = mMaxHealth;
-        }
-    }
-
-    void ShowHealth() const
-    {
-        std::cout << mName
-            << " Health: "
-            << mHealth
-            << "/"
-            << mMaxHealth
-            << "\n";
-    }
+    void SetArmor(int amount);
+    int GetArmor() const;
+    void TakeDamage(int damage);
+    int GetHealth() const;
+    void SetHealth(int health);
+    void Heal(int amount);
+    void ShowHealth() const;
 };
 

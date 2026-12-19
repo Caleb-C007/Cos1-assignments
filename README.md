@@ -24,7 +24,7 @@ After completing the above steps, feel free to begin updating this readme where 
 
 ### Student First & Last Name
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is [Caleb Clemens]. I am a student from [West Palm Beach FL]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 <br>
 
@@ -44,11 +44,14 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+I did the basic fight loop with healing and added a shop.
+It may not be perfect now but it will be in the coming weeks.
 
 ### Week 2
 
-My next stand up will go here...
+I added armor and improved the combat on my game.
+it is random on what enemy you will get to fight i only have two right now.
+i have added colors on both of my menus.
 
 ### Week 3
 
